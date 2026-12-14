@@ -1,0 +1,8 @@
+github.com/Nareleth/kyanbasu v0.0.0-20261120044555-43a531bdd399 h1:8qrnlDw2oynXvEOItjX/hc0pn7OUc51YKHtcwZOx0DQ=
+github.com/Nareleth/kyanbasu v0.0.0-20261120044555-43a531bdd399/go.mod h1:XYDKQcvJw5tsbQuqm7y356ktqEo1WR2Ajdmd6huEBbM=
+github.com/Nareleth/kyanbasu v0.0.0-20261209025902-342f5d940cc1 h1:2oT50Jbcn9/BIsuEOD13fSeyHY8a0io3ZDqRdfEs12c=
+github.com/Nareleth/kyanbasu v0.0.0-20261209025902-342f5d940cc1/go.mod h1:XYDKQcvJw5tsbQuqm7y356ktqEo1WR2Ajdmd6huEBbM=
+golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
+golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+golang.org/x/term v0.46.0 h1:3+OXuTbaKDgwk8jTi3aSLHRlmWqHEUDUtxnbFigO4YE=
+golang.org/x/term v0.46.0/go.mod h1:+K02xbkittuwc0Am4abfA3Fc+XRGXkvBXNO88NCXPoc=
