@@ -2,7 +2,7 @@
 
 ## TO DO:
 ### Glyphs:
-- struct: char, FG, BG
+- fix rendering not using screen SetCell
 
 ### Map:
 - world owns map

@@ -13,7 +13,7 @@ const (
 // Entites have stats and generic functions that all entities utilize.
 type Entity struct {
     Id          string
-    Sprite      rune
+    Glyph       Glyph
     X, Y        int
     VX, VY      int
 }
@@ -35,20 +35,20 @@ func (e *Entity) SetVelocity(dx, dy int) {
 
 // Use the parent world to add a new entity.
 func (w *World)NewEntity(ent EntityType, x, y int) *Entity{
-    var sprite rune
     id := string(ent)
+    var glyph Glyph
 
     switch ent {
         case e_Player:
-            sprite = '@'
+            glyph = glyph_player
 
         default:
-            sprite = ' '
+            glyph = glyph_none
     }
 
     e := &Entity{
         Id:     id,
-        Sprite: sprite,
+        Glyph:  glyph,
         X:      x,
         Y:      y,
         VX:     0,

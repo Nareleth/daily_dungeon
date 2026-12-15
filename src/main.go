@@ -17,6 +17,8 @@ func main() {
     t := kyanbasu.NewTerm()
     defer t.CloseTerm()
 
+    // Initialize screen rendering
+    s := kyanbasu.NewScreen(t)
 
     // Initialize a new world
     world := NewWorld()
@@ -40,10 +42,11 @@ func main() {
         t.WriteString("Hello World!")
 
         // Render Layers
-        renderEntities(t, world)
+        renderEntities(s, world)
 
         // Flush all writing
-        t.Flush()
+        //t.Flush()
+        s.Flush()
 
         // Set FPS
         time.Sleep(time.Second / FPS )
