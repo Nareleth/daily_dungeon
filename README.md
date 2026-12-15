@@ -1,10 +1,6 @@
 # Daily Dungeon
 
 ## TO DO:
-### Player & Entity:
-- make a string type for the kinds of entities to spawn(Player, rat, etc))
-- movement
-
 ### Glyphs:
 - struct: char, FG, BG
 

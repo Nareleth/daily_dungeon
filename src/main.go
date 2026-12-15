@@ -22,16 +22,19 @@ func main() {
     world := NewWorld()
 
     // Initialize the player
-    world.NewEntity("Player", 10, 10)
+    player := world.NewEntity(e_Player, 10, 10)
 
     // Handle reading key input
-    go func() { for { t.ReadKey() } }()
+    //go func() { for { t.ReadKey() } }()
+    go readInput(t, player)
 
     // Game Loop
     for {
         // Clear screen
         t.Clear()
     
+        // Update Entitity state
+        world.UpdateMovement()
 
         // Test
         t.WriteString("Hello World!")
