@@ -1,14 +1,11 @@
 # Daily Dungeon
 
 ## TO DO:
-### Glyphs:
-- fix rendering not using screen SetCell
 
 ### Map:
-- world owns map
+- figure out why it wont create wall on the final tile
 - Create premade map
-- render
-- spawn tiles
+- viewport clamping to prevent crashing
 - simulate generation algorithm
 - seeding
 
@@ -50,3 +47,6 @@
 - base loadable tile set file
 - emoji tile set?
 - switch between them
+
+### Kyanbasu:
+- fix BG rendering

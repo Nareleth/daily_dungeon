@@ -9,6 +9,7 @@ import (
 // Conf
 const (
     FPS = 30
+    MapSize = 20
 )
 
 
@@ -21,7 +22,10 @@ func main() {
     s := kyanbasu.NewScreen(t)
 
     // Initialize a new world
-    world := NewWorld()
+    world := NewWorld(MapSize)
+
+    // Generate the Map
+    world.GenerateMap()
 
     // Initialize the player
     player := world.NewEntity(e_Player, 10, 10)
@@ -30,25 +34,23 @@ func main() {
     //go func() { for { t.ReadKey() } }()
     go readInput(t, player)
 
+    // Clear screen
+    //t.Clear()
+
     // Game Loop
     for {
-        // Clear screen
-        t.Clear()
     
         // Update Entitity state
         world.UpdateMovement()
 
-        // Test
-        t.WriteString("Hello World!")
-
         // Render Layers
+        renderMap(s, world)
         renderEntities(s, world)
 
-        // Flush all writing
-        //t.Flush()
+        // Flush all rendering instructions
         s.Flush()
 
         // Set FPS
-        time.Sleep(time.Second / FPS )
+        time.Sleep(time.Second / time.Duration(FPS))
     }
 }

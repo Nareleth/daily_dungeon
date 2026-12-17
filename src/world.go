@@ -3,14 +3,18 @@ package main
 
 // The world holds everything that exists in the game.
 type World struct {
+    Size        int
     Entities    []*Entity
+    Map         [][]Tile
 }
 
 
 // Initialize a new world
-func NewWorld() *World{
+func NewWorld(size int) *World{
     return &World{
-        Entities: make([]*Entity, 0),
+        Size:       size,
+        Entities:   make([]*Entity, 0),
+        Map:        make([][]Tile, size),
     }
 }
 

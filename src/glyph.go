@@ -18,4 +18,6 @@ type Glyph struct {
 var (
     glyph_none      = Glyph{ Char: ' ', FG: kyanbasu.Color_Reset, BG: kyanbasu.Color_Reset }
     glyph_player    = Glyph{ Char: '@', FG: kyanbasu.Color_Green, BG: kyanbasu.Color_Reset }
+    glyph_t_wall    = Glyph{ Char: '#', FG: kyanbasu.Color_Reset, BG: kyanbasu.Color_Reset }
+    glyph_t_floor   = Glyph{ Char: '.', FG: kyanbasu.Color_Reset, BG: kyanbasu.Color_Reset }
 )
