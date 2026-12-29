@@ -3,7 +3,11 @@
 ## TO DO:
 
 ### Map:
-- Create premade map
+- Create premade map:
+    - create room struct, then create a method to track a random point in the room (to be used for corridor generation)
+    - create a method to alter a wall into a floor (for corridor generation)
+    - create method to connect rooms with a corridor (for corridor generation)
+    - Create method to check if rooms overlap (using some collision detection function)
 - simulate generation algorithm
 - seeding
 
