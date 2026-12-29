@@ -10,12 +10,6 @@ func (g *Gamestate) DrawMap(s *kyanbasu.Screen) {
     w := g.World
     c := g.Cam
 
-    /*
-    // Loop through the map tiles
-    for y := 0; y < w.Size; y++ {
-        for x := 0; x < w.Size; x++ {
-    */
-
     // Loop through the camera viewport
     for y := 0; y < c.H; y++ {
         for x := 0; x < c.W; x++ {

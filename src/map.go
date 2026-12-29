@@ -27,7 +27,7 @@ func (w *World) GenerateMap() {
 
             // Temporary preset map
             switch {
-                case x == 0 || y == 0 || x == w.Size || y == w.Size:
+                case x == 0 || y == 0 || x == w.Size -1 || y == w.Size -1:
                     w.Map[y][x] = tile_wall
 
                 default:

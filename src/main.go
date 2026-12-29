@@ -37,8 +37,6 @@ func main() {
 
     // Game Loop
     for {
-        // Update Entitity state
-        //game.World.UpdateMovement()
         game.Simulate()
 
         // Render game

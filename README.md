@@ -3,7 +3,6 @@
 ## TO DO:
 
 ### Map:
-- figure out why it wont create wall on the final tile
 - Create premade map
 - simulate generation algorithm
 - seeding
