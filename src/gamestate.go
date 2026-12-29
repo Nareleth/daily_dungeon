@@ -9,15 +9,13 @@ package main
 
 // Game State
 type Gamestate struct {
-    // world
     World   *World
-    // player
+    Player  *Entity
     // entities
     // effects
 
     // mode
-    // camera
-    Cam  Camera
+    Cam  *Camera
     // log
     // seed
 
@@ -28,8 +26,11 @@ type Gamestate struct {
 
 // Initialize a new gamestate
 func NewGame() *Gamestate {
+    world := NewWorld(MapSize)
+
     return &Gamestate {
-        World:  NewWorld(MapSize),
-        Cam:    NewCamera(0, 0, 0, 0),
+        World:  world,
+        Player: world.NewEntity(e_Player, 10, 10),
+        Cam:    NewCamera(0, 0, ResW, ResH),
     }
 }

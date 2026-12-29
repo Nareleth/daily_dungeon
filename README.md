@@ -38,6 +38,7 @@
 - collectables
 
 ### Game state:
+- input should be a gamestate method
 - exit tile
 - game over screen
 - title screen

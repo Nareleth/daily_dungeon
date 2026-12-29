@@ -10,18 +10,25 @@ package main
 
 // Camera struct
 type Camera struct {
-    X, Y, Width, Height    int
+    X, Y, W, H int
 }
 
 
 // -- Functions --
 
 // Initialize a new Camera.
-func NewCamera(x, y, w, h int) Camera {
-    return Camera{
+func NewCamera(x, y, w, h int) *Camera {
+    return &Camera{
         X:      x,
         Y:      y,
-        Width:  x,
-        Height: h,
+        W:  w,
+        H: h,
     }
+}
+
+
+// -- Methods --
+func (c *Camera) Anchor(x, y int) {
+    c.X = x - c.W/2
+    c.Y = y - c.H/2
 }

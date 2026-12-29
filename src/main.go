@@ -8,8 +8,15 @@ import (
 
 // Conf
 const (
-    FPS = 30
-    MapSize = 20
+    // FPS
+    FPS     = 30
+
+    // Map Size
+    MapSize = 30
+
+    // Resolution
+    ResW    = 20
+    ResH    = 20
 )
 
 
@@ -21,22 +28,18 @@ func main() {
     // Initialize screen rendering
     s := kyanbasu.NewScreen(t)
 
-
     // Initialize new game state
     game := NewGame()
 
-    // Initialize the player
-    player := game.World.NewEntity(e_Player, 10, 10)
-
     // Handle reading key input
-    //go func() { for { t.ReadKey() } }()
-    go readInput(t, player)
+    go readInput(t, game.Player)
 
 
     // Game Loop
     for {
         // Update Entitity state
-        game.World.UpdateMovement()
+        //game.World.UpdateMovement()
+        game.Simulate()
 
         // Render game
         game.Render(s)

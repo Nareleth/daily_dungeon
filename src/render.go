@@ -46,6 +46,26 @@ func (g *Gamestate) DrawEntities(s *kyanbasu.Screen) {
 }
 
 
+// Render debug text
+func (g *Gamestate) DrawDebug(s *kyanbasu.Screen) {
+    // Set drawing area
+    TextAreaX := 0
+    TextAreaY := ResH + 1
+
+    // Label Debug
+    s.Term.Move(TextAreaX, TextAreaY)
+    s.Term.WriteString("Debug")
+
+    // Label Player Coordinates
+    s.Term.Move(TextAreaX, TextAreaY +1)
+    s.Term.WriteString("Player: (%d, %d)", g.Player.X, g.Player.Y)
+
+    // Label Camera Coordinates
+    s.Term.Move(TextAreaX, TextAreaY +2)
+    s.Term.WriteString("Camera: (%d, %d) [%dx%d]", g.Cam.X, g.Cam.Y, g.Cam.W, g.Cam.H)
+}
+
+
 // Main rendering wrapper
 func (g *Gamestate) Render(s *kyanbasu.Screen) {
     // Update camera position
@@ -58,6 +78,9 @@ func (g *Gamestate) Render(s *kyanbasu.Screen) {
 
     // draw effects
     // draw ui
+
+    // Write debug text
+    g.DrawDebug(s)
 
     // Flush all rendering instructions
     s.Flush()
