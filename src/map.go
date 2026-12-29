@@ -10,6 +10,7 @@ type Tile struct {
 
 // Set of tiles
 var (
+    tile_none   = Tile{ Glyph: glyph_none }
     tile_wall   = Tile{ Glyph: glyph_t_wall }
     tile_floor  = Tile{ Glyph: glyph_t_floor }
 )
@@ -39,3 +40,17 @@ func (w *World) GenerateMap() {
     }
 }
 
+
+// Check if given coordinates are within map boundaries
+func (w *World) InBounds(x, y int) bool {
+    return x >= 0 && x < w.Size && y >= 0 && y < w.Size
+}
+
+
+// Conditionally return if a map tile exists
+func (w *World) GetTile(x, y int) (Tile, bool) {
+    if !w.InBounds(x, y) {
+        return Tile{}, false
+    }
+    return w.Map[y][x], true
+}

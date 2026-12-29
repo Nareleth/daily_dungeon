@@ -28,7 +28,9 @@ func NewCamera(x, y, w, h int) *Camera {
 
 
 // -- Methods --
+// Anchor the camera to a specific coordinate
 func (c *Camera) Anchor(x, y int) {
     c.X = x - c.W/2
     c.Y = y - c.H/2
 }
+

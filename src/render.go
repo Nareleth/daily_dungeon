@@ -8,14 +8,32 @@ import (
 // Render the map
 func (g *Gamestate) DrawMap(s *kyanbasu.Screen) {
     w := g.World
+    c := g.Cam
 
+    /*
     // Loop through the map tiles
     for y := 0; y < w.Size; y++ {
         for x := 0; x < w.Size; x++ {
-            // Initialize this specific tile
-            this_tile := w.Map[y][x]
+    */
 
-            // Convert this tile into a kyanbasu Tile
+    // Loop through the camera viewport
+    for y := 0; y < c.H; y++ {
+        for x := 0; x < c.W; x++ {
+            // Get the viewport coordinates
+            viewX := c.X+x
+            viewY := c.Y+y
+
+            this_tile := tile_none
+
+            // Check if this tile exists in the world
+            _, ok := w.GetTile(viewX, viewY)
+            if ok {
+                // Initialize this specific tile from the world and camera coordinate
+                this_tile = w.Map[viewY][viewX]
+            }
+
+
+            // Convert this tile into a kyanbasu renderable Tile
             this_cell := kyanbasu.Cell {
                 Char:   this_tile.Glyph.Char,
                 FG:     this_tile.Glyph.FG,

@@ -5,7 +5,6 @@
 ### Map:
 - figure out why it wont create wall on the final tile
 - Create premade map
-- viewport clamping to prevent crashing
 - simulate generation algorithm
 - seeding
 
@@ -15,7 +14,6 @@
 - player items
 
 ### Qol:
-- camera (player center)
 - collision
 - input should be a gamestate method
 
