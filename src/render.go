@@ -36,7 +36,21 @@ func (g *Gamestate) DrawMap(s *kyanbasu.Screen) {
 
 // Render all game entities
 func (g *Gamestate) DrawEntities(s *kyanbasu.Screen) {
+    c := g.Cam
+
     for _, e := range g.World.Entities {
+    
+        // Get the map coordinates for the screen
+        screenX := e.X - c.X
+        screenY := e.Y - c.Y
+
+        // Skip entities outside viewport
+        if screenX < 0 || screenY < 0 || screenX >= c.W || screenY >= c.H {
+            continue
+        }
+
+
+        // Initialize the glyph for this entity
         glyph := e.Glyph
 
         // Create a rendering cell for this entitiy
@@ -46,7 +60,7 @@ func (g *Gamestate) DrawEntities(s *kyanbasu.Screen) {
             BG:     glyph.BG,
         }
 
-        s.SetCell(e.X, e.Y, this_cell)
+        s.SetCell(screenX, screenY, this_cell)
     }
 }
 
