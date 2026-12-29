@@ -16,6 +16,7 @@ var (
 )
 
 
+// -- Map generation functions --
 // Generate the world map
 func (w *World) GenerateMap() {
     // Initialize map dimensions
@@ -23,24 +24,45 @@ func (w *World) GenerateMap() {
         // Create a column of Tiles
         w.Map[y] = make([]Tile, w.Size)
         for x := 0; x < w.Size; x++ {
-            // Set this specific tile
-
-            // Temporary preset map
-            switch {
-                case x == 0 || y == 0 || x == w.Size -1 || y == w.Size -1:
-                    w.Map[y][x] = tile_wall
-
-                default:
-                    w.Map[y][x] = tile_floor
-            }
-
-            w.Map[y][x].X = x
-            w.Map[y][x].Y = y
+            // Initialize blank tiles
+            w.Map[y][x] = tile_none
         }
+    }
+
+    // Map border
+    w.Generate_Rectangle(0, 0, w.Size, w.Size)
+
+    // Preset map rooms
+    w.Generate_Rectangle(7, 7, 10, 10)
+
+}
+
+
+// Create a rectangle room
+func (w *World) Generate_Rectangle(x, y, l, h int) {
+    // Loop through rectangle dimensions
+    for ry := y; ry < y+h; ry++ {
+        for rx := x; rx < x+l; rx++ {
+                // Set tiles
+                switch {
+                    // Ensure rectangle is in bounds
+                    case x < 0 || y < 0 || x > w.Size || y > w.Size:
+                        return
+
+                    // Rectangle edge
+                    case rx == x || ry == y || rx ==  x+l-1 || ry == y+h-1:
+                        w.Map[ry][rx] = tile_wall
+
+                    // Rectangle area
+                    default:
+                        w.Map[ry][rx] = tile_floor
+                }
+            }
     }
 }
 
 
+// -- Tile logic functions--
 // Check if given coordinates are within map boundaries
 func (w *World) InBounds(x, y int) bool {
     return x >= 0 && x < w.Size && y >= 0 && y < w.Size
