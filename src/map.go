@@ -38,3 +38,4 @@ func (w *World) GenerateMap() {
         }
     }
 }
+

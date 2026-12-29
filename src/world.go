@@ -1,6 +1,8 @@
 package main
 
 
+// The world holds the map, tiles, and entities that simulate the entire game.
+
 // The world holds everything that exists in the game.
 type World struct {
     Size        int
@@ -11,11 +13,18 @@ type World struct {
 
 // Initialize a new world
 func NewWorld(size int) *World{
-    return &World{
+    // Initializes the world
+    w := &World{
         Size:       size,
         Entities:   make([]*Entity, 0),
         Map:        make([][]Tile, size),
     }
+
+    // Generates the world map
+    w.GenerateMap()
+
+    // Returns the world
+    return w
 }
 
 

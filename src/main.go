@@ -21,34 +21,25 @@ func main() {
     // Initialize screen rendering
     s := kyanbasu.NewScreen(t)
 
-    // Initialize a new world
-    world := NewWorld(MapSize)
 
-    // Generate the Map
-    world.GenerateMap()
+    // Initialize new game state
+    game := NewGame()
 
     // Initialize the player
-    player := world.NewEntity(e_Player, 10, 10)
+    player := game.World.NewEntity(e_Player, 10, 10)
 
     // Handle reading key input
     //go func() { for { t.ReadKey() } }()
     go readInput(t, player)
 
-    // Clear screen
-    //t.Clear()
 
     // Game Loop
     for {
-    
         // Update Entitity state
-        world.UpdateMovement()
+        game.World.UpdateMovement()
 
-        // Render Layers
-        renderMap(s, world)
-        renderEntities(s, world)
-
-        // Flush all rendering instructions
-        s.Flush()
+        // Render game
+        game.Render(s)
 
         // Set FPS
         time.Sleep(time.Second / time.Duration(FPS))

@@ -6,7 +6,9 @@ import (
 
 
 // Render the map
-func renderMap(s *kyanbasu.Screen, w *World) {
+func (g *Gamestate) DrawMap(s *kyanbasu.Screen) {
+    w := g.World
+
     // Loop through the map tiles
     for y := 0; y < w.Size; y++ {
         for x := 0; x < w.Size; x++ {
@@ -26,12 +28,13 @@ func renderMap(s *kyanbasu.Screen, w *World) {
     }
 }
 
-// Render all entities
-func renderEntities(s *kyanbasu.Screen, w *World) {
-    for _, e := range w.Entities {
+
+// Render all game entities
+func (g *Gamestate) DrawEntities(s *kyanbasu.Screen) {
+    for _, e := range g.World.Entities {
         glyph := e.Glyph
 
-        // Create a rendering cell for this entity
+        // Create a rendering cell for this entitiy
         this_cell := kyanbasu.Cell {
             Char:   glyph.Char,
             FG:     glyph.FG,
@@ -40,4 +43,22 @@ func renderEntities(s *kyanbasu.Screen, w *World) {
 
         s.SetCell(e.X, e.Y, this_cell)
     }
+}
+
+
+// Main rendering wrapper
+func (g *Gamestate) Render(s *kyanbasu.Screen) {
+    // Update camera position
+
+    // draw map
+    g.DrawMap(s)
+
+    // draw entities
+    g.DrawEntities(s)
+
+    // draw effects
+    // draw ui
+
+    // Flush all rendering instructions
+    s.Flush()
 }
