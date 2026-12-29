@@ -28,13 +28,8 @@ type Gamestate struct {
 
 // Initialize a new gamestate
 func NewGame() *Gamestate {
-    // Initialize gamestate components
-    world   := NewWorld(MapSize)
-    camera  := NewCamera(0, 0, 0, 0)
-
-
     return &Gamestate {
-        World:  world,
-        Cam:    camera,
+        World:  NewWorld(MapSize),
+        Cam:    NewCamera(0, 0, 0, 0),
     }
 }

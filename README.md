@@ -38,7 +38,6 @@
 - collectables
 
 ### Game state:
-- game state struct
 - exit tile
 - game over screen
 - title screen
