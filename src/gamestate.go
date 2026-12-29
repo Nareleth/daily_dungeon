@@ -6,16 +6,16 @@ package main
 // Additionally, a gamestate coordinates game logic rather than directly changing it.
 
 // -- Structs --
-
 // Game State
 type Gamestate struct {
-    World   *World
-    Player  *Entity
+    World       *World
+    Player      *Entity
     // entities
     // effects
 
+    Config      Config
     // mode
-    Cam  *Camera
+    Cam         *Camera
     // log
     // seed
 
@@ -26,11 +26,13 @@ type Gamestate struct {
 
 // Initialize a new gamestate
 func NewGame() *Gamestate {
-    world := NewWorld(MapSize)
+    config := ResetConfig()
+    world := NewWorld(config.MapSize)
 
     return &Gamestate {
         World:  world,
         Player: world.NewEntity(e_Player, 10, 10),
-        Cam:    NewCamera(0, 0, ResW, ResH),
+        Config: config,
+        Cam:    NewCamera(0, 0, config.ResolutionW, config.ResolutionH),
     }
 }

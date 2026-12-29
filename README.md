@@ -17,6 +17,7 @@
 ### Qol:
 - camera (player center)
 - collision
+- input should be a gamestate method
 
 ### Enemies:
 - from entity
@@ -37,8 +38,13 @@
 - armor
 - collectables
 
-### Game state:
-- input should be a gamestate method
+### Config:
+- map size is not a config file setting.... its more like an on demand value for world generation when making a new game
+- Should set static default config values and remove the main const
+- Make a config file
+- Read the config file and set those values to Config
+
+### Game Mode:
 - exit tile
 - game over screen
 - title screen

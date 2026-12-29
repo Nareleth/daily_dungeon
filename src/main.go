@@ -45,6 +45,6 @@ func main() {
         game.Render(s)
 
         // Set FPS
-        time.Sleep(time.Second / time.Duration(FPS))
+        time.Sleep(time.Second / time.Duration(game.Config.FPS))
     }
 }
