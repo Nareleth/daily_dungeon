@@ -15,6 +15,7 @@
 
 ### Qol:
 - collision
+- clamp player position within bounds
 - input should be a gamestate method
 
 ### Enemies:

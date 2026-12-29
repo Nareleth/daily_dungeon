@@ -50,7 +50,7 @@ func (w *World) InBounds(x, y int) bool {
 // Conditionally return if a map tile exists
 func (w *World) GetTile(x, y int) (Tile, bool) {
     if !w.InBounds(x, y) {
-        return Tile{}, false
+        return tile_none, false
     }
     return w.Map[y][x], true
 }

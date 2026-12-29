@@ -23,15 +23,8 @@ func (g *Gamestate) DrawMap(s *kyanbasu.Screen) {
             viewX := c.X+x
             viewY := c.Y+y
 
-            this_tile := tile_none
-
-            // Check if this tile exists in the world
-            _, ok := w.GetTile(viewX, viewY)
-            if ok {
-                // Initialize this specific tile from the world and camera coordinate
-                this_tile = w.Map[viewY][viewX]
-            }
-
+            // Check if tile exists and initialize it
+            this_tile, _ := w.GetTile(viewX, viewY)
 
             // Convert this tile into a kyanbasu renderable Tile
             this_cell := kyanbasu.Cell {
