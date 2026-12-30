@@ -6,20 +6,6 @@ import (
 )
 
 
-// Conf
-const (
-    // FPS
-    FPS     = 30
-
-    // Map Size
-    MapSize = 30
-
-    // Resolution
-    ResW    = 20
-    ResH    = 20
-)
-
-
 func main() {
     // Initialize term control
     t := kyanbasu.NewTerm()

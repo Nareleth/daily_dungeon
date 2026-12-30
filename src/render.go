@@ -69,7 +69,7 @@ func (g *Gamestate) DrawEntities(s *kyanbasu.Screen) {
 func (g *Gamestate) DrawDebug(s *kyanbasu.Screen) {
     // Set drawing area
     TextAreaX := 0
-    TextAreaY := ResH + 1
+    TextAreaY := g.Config.ResolutionH + 1
 
     // Label Debug
     s.Term.Move(TextAreaX, TextAreaY)

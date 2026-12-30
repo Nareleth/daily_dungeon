@@ -10,6 +10,8 @@
     - Create method to check if rooms overlap (using some collision detection function)
 - simulate generation algorithm
 - seeding
+    - can generate a random seed
+    - can also take input seed
 
 ### UI:
 - base + adjustable game size

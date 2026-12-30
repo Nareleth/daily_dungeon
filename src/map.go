@@ -1,6 +1,7 @@
 package main
 
 
+// -- Tile --
 // Initialize a map tile to represent a space in the world.
 type Tile struct {
     Glyph   Glyph
@@ -15,6 +16,16 @@ var (
     tile_floor  = Tile{ Glyph: glyph_t_floor }
 )
 
+
+// -- Room --
+// Room type
+type Room struct {
+    X, Y, W, H int
+}
+
+
+// Get a random room tile
+// func (r Room) GetRoomRandTile() {}
 
 // -- Map generation functions --
 // Generate the world map

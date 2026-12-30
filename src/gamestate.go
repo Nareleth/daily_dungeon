@@ -1,5 +1,9 @@
 package main
 
+import (
+    "math/rand/v2"
+)
+
 // The gamestate is the top level struct that owns all major game components.
 // A new game will run on a new state.
 // Gamestate holds game data as well as game presentation.
@@ -17,7 +21,8 @@ type Gamestate struct {
     // mode
     Cam         *Camera
     // log
-    // seed
+    Seed        uint64
+    Rng         *rand.Rand
 
 }
 
@@ -26,13 +31,17 @@ type Gamestate struct {
 
 // Initialize a new gamestate
 func NewGame() *Gamestate {
-    config := ResetConfig()
-    world := NewWorld(config.MapSize)
+    config  := ResetConfig()
+    world   := NewWorld(config.MapSize)
+    seed    := rand.Uint64()
+    rng     := rand.New(rand.NewPCG(seed, 0))
 
     return &Gamestate {
         World:  world,
         Player: world.NewEntity(e_Player, 10, 10),
         Config: config,
         Cam:    NewCamera(0, 0, config.ResolutionW, config.ResolutionH),
+        Seed:   seed,
+        Rng:    rng,
     }
 }
